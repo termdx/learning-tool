@@ -1,0 +1,216 @@
+{
+  "id": "gradient-descent",
+  "title": "Gradient descent",
+  "objective": "Explain how a model finds a low point using only the slope under its feet, and choose a step size that works.",
+  "minutes": 10,
+  "assumes": ["Reading a graph of a function", "The idea of a slope"],
+  "hook": "You are on a hillside in thick fog and want to reach the valley floor. You can't see it. All you can feel is which way the ground tilts where you stand. That is enough to get down, and it is how most machine learning models learn.",
+  "blocks": [
+    {
+      "type": "predict",
+      "prompt": "The ground slopes **upward to your right**. Which way do you step to go down?",
+      "options": ["Left", "Right", "I need to see the valley first"],
+      "reveal": "Left. If the ground rises to the right, it falls to the left. You step **against** the slope, and you never needed to see the valley."
+    },
+    {
+      "type": "text",
+      "heading": "The slope tells you which way is down",
+      "paragraphs": [
+        "Swap the hillside for a curve. Its height is the **loss**: how wrong a model is. Its horizontal position $x$ is a setting the model can change. Learning means finding the $x$ with the lowest loss.",
+        "The straight line below touches the curve at one point and shows its slope there. Move the point and watch the sign."
+      ]
+    },
+    {
+      "type": "visual",
+      "visual": {
+        "type": "tangentExplorer",
+        "title": "Feel the slope",
+        "task": "Move the point along the curve. Find the place where the ground is flat.",
+        "expression": "(x - 3)^2 + 1",
+        "view": { "x": { "min": -3, "max": 9 }, "y": { "min": -3, "max": 20 } },
+        "initialX": -0.5,
+        "goal": { "label": "Find where the slope is 0", "slope": 0, "tolerance": 0.15 }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Turn the slope into a step",
+      "paragraphs": [
+        "Left of the lowest point the slope is negative, so you should move right. On the other side it is positive, so you should move left. Subtracting the slope handles both cases.",
+        "The slope also gets smaller as the ground flattens, so your steps shrink as you approach the bottom. One number controls how big they are overall: the **learning rate**, written $\\eta$ (“eta”)."
+      ],
+      "tex": "x_{\\text{new}} = x - \\eta \\times \\text{slope at } x"
+    },
+    {
+      "type": "visual",
+      "visual": {
+        "type": "stepThrough",
+        "title": "Two steps by hand",
+        "task": "Work out each line yourself before you move on.",
+        "steps": [
+          {
+            "caption": "Use the same curve. Its slope at any $x$ is $2(x-3)$. Start at $x = 1$ with a learning rate of $0.1$.",
+            "tex": "f(x) = (x-3)^2 + 1 \\qquad f(1) = 5"
+          },
+          {
+            "caption": "Find the slope where you stand. It is negative, so downhill is to the right.",
+            "tex": "\\text{slope} = 2(1-3) = -4"
+          },
+          {
+            "caption": "Take the step. Subtracting a negative moves you right, and the loss falls from 5 to 3.56.",
+            "tex": "x_{\\text{new}} = 1 - 0.1 \\times (-4) = 1.4"
+          },
+          {
+            "caption": "Repeat from the new position. The slope is gentler here, so this step is shorter: 0.32 instead of 0.4.",
+            "tex": "x_{\\text{new}} = 1.4 - 0.1 \\times (-3.2) = 1.72"
+          }
+        ]
+      }
+    },
+    {
+      "type": "predict",
+      "prompt": "If a learning rate of 0.1 works, what happens if you make it **ten times bigger or more**?",
+      "options": ["It arrives ten times sooner", "It overshoots the bottom", "Nothing changes"],
+      "reveal": "It overshoots. A bit too big and it bounces from side to side; bigger still and every step lands **further** from the bottom. Try it below."
+    },
+    {
+      "type": "visual",
+      "visual": {
+        "type": "gradientDescent",
+        "title": "Choose the step size",
+        "task": "Run it at 0.03, then try 1.05. Then find a learning rate that gets to the bottom quickly.",
+        "expression": "(x - 3)^2 + 1",
+        "view": { "x": { "min": -3, "max": 9 }, "y": { "min": -3, "max": 20 } },
+        "initialX": -1,
+        "learningRate": { "min": 0.01, "max": 1.1, "step": 0.01, "initial": 0.03 },
+        "goal": {
+          "label": "Get within 0.1 of the lowest point in 10 steps or fewer",
+          "x": 3,
+          "tolerance": 0.1,
+          "maxSteps": 10
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "It finds a valley, not always the deepest one",
+      "paragraphs": [
+        "Gradient descent only knows the ground under it. On a curve with two valleys, where you start decides where you finish."
+      ]
+    },
+    {
+      "type": "visual",
+      "visual": {
+        "type": "gradientDescent",
+        "title": "Two valleys",
+        "task": "Run it from the right-hand side first. Then move the starting point so that it finds the deeper valley.",
+        "expression": "0.1x^4 - x^2 + 0.3x + 4",
+        "view": { "x": { "min": -4, "max": 4 }, "y": { "min": -1, "max": 11 } },
+        "initialX": 3.5,
+        "learningRate": { "min": 0.01, "max": 0.1, "step": 0.01, "initial": 0.05 },
+        "goal": {
+          "label": "Reach the deeper valley on the left",
+          "x": -2.307,
+          "tolerance": 0.1,
+          "maxSteps": 100
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "This is how a model learns",
+      "paragraphs": [
+        "Fitting a line means choosing two numbers, its slope and its intercept. The loss is the average squared gap between the line and the data. With two settings the curve becomes a landscape, but the rule is the same: find the slope in each direction and step against it.",
+        "Try fitting the line by hand first, then let gradient descent take over."
+      ]
+    },
+    {
+      "type": "visual",
+      "visual": {
+        "type": "regressionFit",
+        "title": "Fit a line",
+        "task": "Use the sliders to shrink the gaps. Then reset and let gradient descent do it.",
+        "xLabel": "Hours practised",
+        "yLabel": "Points scored",
+        "dataNote": "Invented data, for illustration.",
+        "points": [
+          { "x": 1, "y": 3.2 },
+          { "x": 2, "y": 4.8 },
+          { "x": 3, "y": 7.1 },
+          { "x": 4, "y": 8.9 },
+          { "x": 5, "y": 11.2 },
+          { "x": 6, "y": 12.8 }
+        ],
+        "view": { "x": { "min": -0.6, "max": 7 }, "y": { "min": -2, "max": 16 } },
+        "slope": { "min": -1, "max": 4, "step": 0.1, "initial": 0.2 },
+        "intercept": { "min": -2, "max": 10, "step": 0.1, "initial": 6 },
+        "learningRate": 0.05,
+        "goal": { "label": "Get the average squared error below 0.5", "errorBelow": 0.5 }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "type": "choice",
+      "id": "direction",
+      "prompt": "At your current position the slope is $+6$. What does gradient descent do to $x$?",
+      "options": [
+        {
+          "text": "Makes it smaller",
+          "correct": true,
+          "feedback": "Yes. The loss rises to the right, so you subtract and move left."
+        },
+        {
+          "text": "Makes it bigger",
+          "correct": false,
+          "feedback": "That climbs. A positive slope means the loss goes up as $x$ goes up, so step the other way.",
+          "misconception": "follows-the-slope"
+        },
+        {
+          "text": "Sets it to 6",
+          "correct": false,
+          "feedback": "The slope is a direction and a steepness, not a destination. It tells you how to change $x$.",
+          "misconception": "slope-is-position"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "one-step",
+      "prompt": "The slope of a curve at $x$ is $2(x-3)$. You are at $x = 5$ and the learning rate is $0.2$. Where are you after one step?",
+      "answer": "5 - 0.2 * 2 * (5 - 3)",
+      "tolerance": 0.005,
+      "hint": "Find the slope at $x = 5$ first. Then subtract the learning rate times that slope.",
+      "explanation": "The slope is $2(5-3) = 4$, so $x_{\\text{new}} = 5 - 0.2 \\times 4 = 4.2$."
+    },
+    {
+      "type": "choice",
+      "id": "diverging",
+      "prompt": "While training, the loss goes 4, 9, 25, 80. What should you try first?",
+      "options": [
+        {
+          "text": "Run it for longer",
+          "correct": false,
+          "feedback": "Each step is making things worse, so more of them won't help.",
+          "misconception": "more-steps-always-helps"
+        },
+        {
+          "text": "Lower the learning rate",
+          "correct": true,
+          "feedback": "Yes. A growing loss usually means each step overshoots, landing further from the bottom."
+        },
+        {
+          "text": "Raise the learning rate",
+          "correct": false,
+          "feedback": "The steps are probably already too big. Think back to what happened at 1.05.",
+          "misconception": "bigger-rate-is-faster"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Step against the slope: $x_{\\text{new}} = x - \\eta \\times \\text{slope}$.",
+    "Too small a learning rate crawls; too big overshoots or blows up.",
+    "It finds a nearby valley, which may not be the deepest."
+  ]
+}
