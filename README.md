@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Learning tool
 
-## Getting Started
+Short lessons with visuals you can move. This is step 1 of the MVP: one hand-written lesson and five reusable visuals. There is no model, database or login yet.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+pnpm downloads Node 24 for this project; your system Node is not changed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `/lessons/gradient-descent`: the lesson
+- `/gallery`: every visual on one page
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Check it
 
-## Learn More
+```bash
+pnpm test                      # maths and content rules
+pnpm typecheck && pnpm lint
+pnpm build && pnpm test:e2e    # browser tests, using your installed Chrome
+```
 
-To learn more about Next.js, take a look at the following resources:
+## How it fits together
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `content/reviewed/`: lessons as JSON data
+- `src/lib/schemas/`: the shape a lesson or visual must have
+- `src/lib/content/validate.ts`: checks a schema can't make, such as whether a goal can be reached
+- `src/lib/math/`: formula parsing, gradient descent and line fitting
+- `src/components/visuals/`: the five visuals
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Formulas are parsed against a short list of allowed operations and are never run as code. A lesson that fails any check stops the build.
