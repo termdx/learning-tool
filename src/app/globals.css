@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light dark;
+  --surface: #ffffff;
+  --sunken: #f4f5f7;
+  --ink: #191919;
+  --muted: #5c5c5c;
+  --rule: #dcdee2;
+  --control: #85888f;
+  --curve: #257de0;
+  --mover: #f47230;
+  --target: #00b894;
+  --good: #006c10;
+  --bad: #b32425;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --surface: #191919;
+    --sunken: #232426;
+    --ink: #efefef;
+    --muted: #a8a8a8;
+    --rule: #3a3b3e;
+    --control: #7d8086;
+    --curve: #338ced;
+    --mover: #e76624;
+    --target: #00a888;
+    --good: #4ccb5f;
+    --bad: #f08a8a;
   }
 }
 
+@theme inline {
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-control: var(--control);
+  --color-curve: var(--curve);
+  --color-mover: var(--mover);
+  --color-target: var(--target);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-atkinson);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--curve);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  accent-color: var(--curve);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+/* Mafs defaults to a dark theme and blocks touch scrolling over the whole chart. */
+.MafsView {
+  --mafs-bg: var(--surface);
+  --mafs-fg: var(--ink);
+  --mafs-line-color: var(--rule);
+  --grid-line-subdivision-color: transparent;
+  touch-action: pan-y;
+}
+
+.mafs-movable-point {
+  touch-action: none;
 }
